@@ -2,7 +2,6 @@ package com.granjan.akka.tutorials.cluster;
 
 import akka.actor.ActorRef;
 import akka.actor.ActorSystem;
-import akka.stream.ActorMaterializer;
 import akka.stream.Materializer;
 import akka.stream.alpakka.slick.javadsl.SlickSession;
 import com.granjan.akka.tutorials.distributed.data.crdt.CrdtActor;
@@ -25,7 +24,7 @@ public class ActorInitializer {
     public static void init() {
         config = setConfig();
         actorSystem = ActorSystem.create("akka-java-tutorials", config);
-        mat = ActorMaterializer.create(actorSystem);
+        mat = Materializer.matFromSystem(actorSystem);
         slickSession = SlickSession.forConfig(config.getConfig("slick-h2"));
         CrdtQueries.init(actorSystem);
         crdtActor = actorSystem.actorOf(CrdtActor.props(actorSystem));
